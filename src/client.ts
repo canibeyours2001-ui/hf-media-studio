@@ -11,8 +11,12 @@ const MAX_IMAGE=20*1024*1024,MAX_OUTPUT=100*1024*1024;
 export function folder(){return getPreferenceValues<{output?:string}>().output||join(homedir(),'Downloads','HF Media Studio');}
 let activeHeaders: Record<string,string> | undefined;
 function profileHeaders(): Record<string,string> {
- const token=getPreferenceValues<{token:string}>().token?.trim();
- if(!token||!/^hf_[\w-]+$/.test(token))throw Error('Enter a valid Hugging Face token in extension preferences.');
+ const prefs=getPreferenceValues<Record<string,string|undefined>>();
+ const profile=prefs.activeProfile||'token';
+ if(profile==='guest')return {};
+ if(!['token','token2','token3','token4','token5'].includes(profile))throw Error('Invalid HF profile.');
+ const token=prefs[profile]?.trim();
+ if(!token||!/^hf_[\w-]+$/.test(token))throw Error('Enter a valid token for the selected HF profile.');
  return {Authorization:`Bearer ${token}`};
 }
 function headers(){return activeHeaders??profileHeaders();}

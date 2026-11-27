@@ -57,7 +57,7 @@
       "title": "Primary Hugging Face Token",
       "description": "Use a dedicated, least-privilege Hugging Face token. Enable billing read only if you want quota reporting.",
       "type": "password",
-      "required": true
+      "required": false
     },
     {
       "name": "output",
@@ -65,6 +65,68 @@
       "description": "Leave empty to use Downloads/HF Media Studio",
       "type": "directory",
       "required": false
+    },
+    {
+      "name": "token2",
+      "title": "HF Token 2",
+      "description": "Optional authorized account profile",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "token3",
+      "title": "HF Token 3",
+      "description": "Optional authorized account profile",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "token4",
+      "title": "HF Token 4",
+      "description": "Optional authorized account profile",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "token5",
+      "title": "HF Token 5",
+      "description": "Optional authorized account profile",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "activeProfile",
+      "title": "Active HF Profile",
+      "description": "Select an authorized account. Quota exhaustion is not retried across accounts.",
+      "type": "dropdown",
+      "required": false,
+      "default": "token",
+      "data": [
+        {
+          "title": "Primary (Profile 1)",
+          "value": "token"
+        },
+        {
+          "title": "Profile 2",
+          "value": "token2"
+        },
+        {
+          "title": "Profile 3",
+          "value": "token3"
+        },
+        {
+          "title": "Profile 4",
+          "value": "token4"
+        },
+        {
+          "title": "Profile 5",
+          "value": "token5"
+        },
+        {
+          "title": "Guest Mode",
+          "value": "guest"
+        }
+      ]
     }
   ],
   "dependencies": {

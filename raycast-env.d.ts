@@ -9,9 +9,19 @@
 
 type ExtensionPreferences = {
   /** Primary Hugging Face Token - Use a dedicated, least-privilege Hugging Face token. Enable billing read only if you want quota reporting. */
-  "token": string,
+  "token"?: string,
   /** Output Folder - Leave empty to use Downloads/HF Media Studio */
-  "output"?: string
+  "output"?: string,
+  /** HF Token 2 - Optional authorized account profile */
+  "token2"?: string,
+  /** HF Token 3 - Optional authorized account profile */
+  "token3"?: string,
+  /** HF Token 4 - Optional authorized account profile */
+  "token4"?: string,
+  /** HF Token 5 - Optional authorized account profile */
+  "token5"?: string,
+  /** Active HF Profile - Select an authorized account. Quota exhaustion is not retried across accounts. */
+  "activeProfile": "token" | "token2" | "token3" | "token4" | "token5" | "guest"
 }
 
 /** Preferences accessible in all the extension's commands */
